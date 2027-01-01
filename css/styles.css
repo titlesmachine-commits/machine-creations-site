@@ -1210,3 +1210,8 @@ noscript .site-nav { display: block; }
 .ad-setup { display: grid; gap: 14px; }
 .ad-setup img { background: #fff; padding: 8px; border-radius: 8px; }
 .ad-setup code { overflow-wrap: anywhere; color: var(--text); }
+
+.prose table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 18px 0; }
+.prose td, .prose th { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.prose td:last-child, .prose th:last-child { text-align: right; padding-left: 16px; font-variant-numeric: tabular-nums; }
+.source-note { font-size: 14px; color: var(--muted); }
