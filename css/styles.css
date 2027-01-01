@@ -1215,3 +1215,9 @@ noscript .site-nav { display: block; }
 .prose td, .prose th { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
 .prose td:last-child, .prose th:last-child { text-align: right; padding-left: 16px; font-variant-numeric: tabular-nums; }
 .source-note { font-size: 14px; color: var(--muted); }
+footer .wrap { flex-wrap: wrap; }
+.foot-meta { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+.foot-meta address { font-style: normal; line-height: 1.7; }
+.foot-meta a { text-decoration: underline; overflow-wrap: anywhere; }
+.support-page .lead a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
+.support-page .lead + p { margin: 12px 0 20px; color: var(--muted); }
