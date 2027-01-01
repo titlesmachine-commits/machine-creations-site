@@ -1184,3 +1184,4 @@ noscript .site-nav { display: block; }
 .nf-votes .btn { margin-top: 10px; }
 .nf-many { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 720px) { .nf-picks { grid-template-columns: minmax(0, 1fr); } }
+.nf-field select { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #2c3c5c; border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; font-size: 16px; }

@@ -59,6 +59,13 @@
     return data;
   }
 
+  function feature(form) {
+    var list = form.querySelector('[name="app"]');
+    var wanted = Array.from(list.options).find(function (o) { return o.value && o.value === location.hash.slice(1); });
+    if (wanted) list.value = wanted.value;
+    wire(form, "feature", function () { return { app: list.value, suggestion: form.querySelector('[name="suggestion"]').value }; }, "Thank you. Your suggestion is in, and we read every one.");
+  }
+
   function vote(form) {
     var boxes = Array.from(form.querySelectorAll('[name="apps"]'));
     var left = form.querySelector(".nf-left");
@@ -222,6 +229,7 @@
     ({
       signup: function (form) { wire(form, "signup", signupData, CONSENT_DONE); },
       vote: vote,
+      feature: feature,
       request: function (form) { wire(form, "request", requestData, "Thank you. Your idea is in, and we read every one."); },
       confirm: confirmPage,
       "vote-confirm": confirmPage,
