@@ -8,7 +8,7 @@
 
   function call(el, data) {
     if (el.dataset.preview) {
-      var sample = { ok: true, email: "sample@example.com", updates: true, apps: [{ slug: "darts-roi", name: "Darts ROI", platform: "both" }, { slug: "poker-roi", name: "Poker ROI", platform: "both" }] };
+      var sample = { ok: true, votes: ["Airbnb ROI", "Lawn Care ROI"], email: "sample@example.com", updates: true, apps: [{ slug: "darts-roi", name: "Darts ROI", platform: "both" }, { slug: "poker-roi", name: "Poker ROI", platform: "both" }] };
       return new Promise(function (done) { setTimeout(function () { done(sample); }, 400); });
     }
     return fetch(el.dataset.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
@@ -31,7 +31,51 @@
     return [location.pathname, campaign.get("utm_source"), campaign.get("utm_campaign")].filter(Boolean).join(" ").slice(0, 120);
   }
 
-  function signup(form) {
+  function signupData(form, msg) {
+    var data = choices(form);
+    if (!data.apps.length) {
+      say(msg, "Choose at least one app.", true);
+      form.querySelector('[name="apps"]').focus();
+      return null;
+    }
+    data.firstName = form.elements.firstName.value;
+    data.source = source();
+    return data;
+  }
+
+  function voteData(form, msg) {
+    var apps = Array.from(form.querySelectorAll('[name="apps"]:checked')).map(function (i) { return i.value; });
+    if (!apps.length) {
+      say(msg, "Choose at least one app.", true);
+      form.querySelector('[name="apps"]').focus();
+      return null;
+    }
+    return { apps: apps, platform: form.querySelector('[name="platform"]:checked').value, notifyMe: form.elements.notifyMe.checked };
+  }
+
+  function requestData(form) {
+    var data = {};
+    ["name", "field", "description", "features", "tracking", "coaching"].forEach(function (key) { data[key] = form.querySelector('[name="' + key + '"]').value; });
+    return data;
+  }
+
+  function vote(form) {
+    var boxes = Array.from(form.querySelectorAll('[name="apps"]'));
+    var left = form.querySelector(".nf-left");
+    function limit() {
+      var picked = boxes.filter(function (b) { return b.checked; }).length;
+      boxes.forEach(function (b) { b.disabled = picked >= 3 && !b.checked; });
+      left.textContent = picked >= 3 ? "That's all 3 votes. Untick one to change." : "You have " + (3 - picked) + (picked === 2 ? " vote" : " votes") + " left.";
+    }
+    var wanted = boxes.find(function (b) { return b.value === location.hash.slice(1); });
+    if (wanted) wanted.checked = true;
+    form.addEventListener("change", limit);
+    form.addEventListener("reset", function () { setTimeout(limit, 0); });
+    limit();
+    wire(form, "vote", voteData, "Almost done. Check your email and tap the link to confirm your vote. It counts once you confirm.");
+  }
+
+  function wire(form, action, collect, doneText) {
     var msg = form.querySelector(".nf-msg");
     var button = form.querySelector('button[type="submit"]');
     var widget = null;
@@ -50,17 +94,11 @@
     form.addEventListener("focusin", loadCheck);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var data = choices(form);
-      if (!data.apps.length) {
-        say(msg, "Choose at least one app.", true);
-        form.querySelector('[name="apps"]').focus();
-        return;
-      }
-      data.action = "signup";
+      var data = collect(form, msg);
+      if (!data) return;
+      data.action = action;
       data.email = form.elements.email.value;
-      data.firstName = form.elements.firstName.value;
       data.website = form.elements.website.value;
-      data.source = source();
       if (!form.dataset.preview) {
         data.captcha = widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : "";
         if (!data.captcha) { loadCheck(); say(msg, "Finish the spam check above the button, then try again.", true); return; }
@@ -72,7 +110,7 @@
         if (widget !== null && window.turnstile) window.turnstile.reset(widget);
         if (!res.ok) { say(msg, res.message, true); return; }
         form.reset();
-        say(msg, CONSENT_DONE);
+        say(msg, doneText);
         form.dispatchEvent(new CustomEvent("notify:done", { bubbles: true }));
       });
     });
@@ -82,6 +120,7 @@
     var msg = el.querySelector(".nf-msg");
     var button = el.querySelector("button");
     var next = el.querySelector(".nf-next");
+    var voting = el.dataset.notify === "vote-confirm";
     var token = location.hash.slice(1);
     if (!el.dataset.preview && !token) {
       button.hidden = true;
@@ -92,11 +131,12 @@
     button.addEventListener("click", function () {
       button.disabled = true;
       say(msg, "Confirming.");
-      call(el, { action: "confirm", token: token }).then(function (res) {
+      call(el, { action: voting ? "vote-confirm" : "confirm", token: token }).then(function (res) {
         if (!res.ok) { button.disabled = false; say(msg, res.message, true); return; }
         button.hidden = true;
         var names = (res.apps || []).map(function (a) { return a.name; });
-        say(msg, "You're on the list" + (names.length ? " for " + names.join(", ") : "") + ". We'll email you when there's news.");
+        if (voting) say(msg, (res.votes || []).length ? "Your vote is counted for " + res.votes.join(", ") + ". Thank you." : "You have no votes counted right now. Vote again any time.");
+        else say(msg, "You're on the list" + (names.length ? " for " + names.join(", ") : "") + ". We'll email you when there's news.");
         if (res.manage) next.querySelector("a").href = "/notify/manage/#" + res.manage;
         next.hidden = false;
       });
@@ -122,9 +162,16 @@
       form.elements.beta.checked = (res.apps || []).some(function (a) { return a.beta; });
       form.elements.updates.checked = !!res.updates;
     }
+    function showVotes(votes) {
+      var box = form.querySelector(".nf-votes");
+      if (!box) return;
+      box.hidden = !(votes || []).length;
+      box.querySelector("span").textContent = (votes || []).join(", ");
+    }
     call(el, { action: "get", token: token }).then(function (res) {
       if (!res.ok) { say(msg, res.message, true); return; }
       fill(res);
+      showVotes(res.votes);
       form.hidden = false;
       form.appendChild(msg);
       say(msg, "");
@@ -153,6 +200,11 @@
           return;
         }
         send({ action: button.dataset.do }, function () {
+          if (button.dataset.do === "vote-remove") {
+            showVotes([]);
+            say(msg, "Your votes are removed.");
+            return;
+          }
           if (button.dataset.do === "delete") {
             el.insertBefore(msg, form);
             form.hidden = true;
@@ -167,6 +219,13 @@
   }
 
   document.querySelectorAll("[data-notify]").forEach(function (el) {
-    ({ signup: signup, confirm: confirmPage, manage: managePage })[el.dataset.notify](el);
+    ({
+      signup: function (form) { wire(form, "signup", signupData, CONSENT_DONE); },
+      vote: vote,
+      request: function (form) { wire(form, "request", requestData, "Thank you. Your idea is in, and we read every one."); },
+      confirm: confirmPage,
+      "vote-confirm": confirmPage,
+      manage: managePage
+    })[el.dataset.notify](el);
   });
 })();
