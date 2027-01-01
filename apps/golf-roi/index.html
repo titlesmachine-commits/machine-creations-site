@@ -49,6 +49,7 @@
               <p class="deck">Golf ROI follows the cost of a round and the score that came with it. Everyday golf, money games, and tournaments sit together, with scorecards, a course finder, and a GPS hole map.</p>
               <div class="land-status"><span class="status status-in-development">In Development</span></div>
               
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               
             </div>
           </div>
@@ -118,6 +119,29 @@
           <h2>Availability</h2>
           <p>In Development.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Golf ROI is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="golf-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Golf ROI available now?</summary><p>It is in development. A public store listing is not available yet.</p></details><details><summary>Does it cover money games?</summary><p>Yes. Events and money games are part of the app.</p></details><details><summary>When will AI coaching be available?</summary><p>The coaching report is coming later with the app.</p></details>
@@ -130,7 +154,7 @@
     <p class="card-note">AI coaching report coming later</p>
     <div class="foot">
       <a class="btn p" href="/apps/disc-golf-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/disc-golf-roi/#notify" aria-label="Notify me when Disc Golf ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="bowl-roi" data-status="Available Now" data-ios="Coming Soon" data-android="Available Now" data-ai="available" data-categories="Sports &amp; Competition" data-search="bowl roi bowl roi: finance &amp; scoring see what league and tournament bowling costs, what comes back, and how you scored. bowl roi helps league and tournament bowlers keep scores, gear, oil patterns, and money in one place. track a night or a full season, then see what the game is really returning. event money and roi frame-by-frame pin-deck scoring ball and gear arsenal with cost per game oil patterns and lane surfaces league and tournament planner analytics and budgets bowl roi: finance &amp; scoring bowling league tournament oil pattern pin deck sports &amp; competition available now coming soon available now ai coaching report available">
@@ -163,11 +187,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

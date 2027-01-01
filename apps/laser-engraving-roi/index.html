@@ -49,6 +49,7 @@
               <p class="deck">Laser Engraving ROI helps shops and side businesses price jobs, watch material stock, and see how much of each machine has been paid back.</p>
               <div class="land-status"><span class="status status-in-development">In Development</span></div>
               
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               
             </div>
           </div>
@@ -118,6 +119,29 @@
           <h2>Availability</h2>
           <p>In Development.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Laser Engraving ROI is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="laser-engraving-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Laser Engraving ROI available now?</summary><p>It is in development. A public store listing is not available yet.</p></details><details><summary>Does it track material stock?</summary><p>Yes. Material stock is part of the app.</p></details><details><summary>Is AI coaching available?</summary><p>AI coaching is planned for this app.</p></details>
@@ -130,7 +154,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/3d-print-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/3d-print-roi/#notify" aria-label="Notify me when 3D Print ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="cnc-roi" data-status="Planned" data-ios="Planned" data-android="Planned" data-ai="planned" data-categories="Manufacturing &amp; Creative Businesses" data-search="cnc roi cnc roi a planned app for cnc jobs, tooling, and machine payback. cnc roi is planned for shops that quote machined parts and need material, tooling, machine time, and scrap in the job cost. jobs and quotes tooling and material machine time machine payback cnc machining job quoting cnc roi manufacturing &amp; creative businesses planned planned planned ai coaching planned">
@@ -141,7 +165,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/cnc-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/cnc-roi/#notify" aria-label="Notify me when CNC ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="woodworking-roi" data-status="Planned" data-ios="Planned" data-android="Planned" data-ai="planned" data-categories="Manufacturing &amp; Creative Businesses" data-search="woodworking roi woodworking roi a planned app for woodworking materials, shop time, and sales. woodworking roi is planned for makers who sell furniture, gifts, or custom pieces and need lumber, finish, hardware, and shop time in the price. materials and stock project costing sales shop roi woodworking furniture project costing woodworking roi manufacturing &amp; creative businesses planned planned planned ai coaching planned">
@@ -152,7 +176,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/woodworking-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/woodworking-roi/#notify" aria-label="Notify me when Woodworking ROI is available">Notify Me</a>
       
     </div>
   </article></div></section>
@@ -163,11 +187,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

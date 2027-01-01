@@ -49,6 +49,7 @@
               <p class="deck">Content Creator ROI is planned for people who earn from content and need sponsorships, platform income, gear, and production costs in one view.</p>
               <div class="land-status"><span class="status status-planned">Planned</span></div>
               
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               
             </div>
           </div>
@@ -118,6 +119,29 @@
           <h2>Availability</h2>
           <p>Planned.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Content Creator ROI is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="content-creator-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Content Creator ROI available now?</summary><p>Content Creator ROI is planned. Features on this page are coming later.</p></details><details><summary>Are the listed features available?</summary><p>Those features are planned.</p></details><details><summary>Is AI coaching available?</summary><p>AI coaching is planned for this app.</p></details>
@@ -130,7 +154,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/photography-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/photography-roi/#notify" aria-label="Notify me when Photography ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="esports-roi" data-status="In Development" data-ios="In Development" data-android="In Development" data-ai="coming" data-categories="Sports &amp; Competition" data-search="esports roi esports roi: cost &amp; scoring track tournaments, online cups, leagues, gear, and coaching, with competition roi shown separately. esports roi follows competitive play across tournaments, online cups, and leagues. competition roi is shown separately from total roi, so gear depreciation and coaching costs do not hide the event result. event tracking money matches practice and coaching log gear depreciation analytics and tax summary player profile and ai coach report export esports roi: cost &amp; scoring esports roi esports valorant gear depreciation sports &amp; competition in development in development in development ai coaching report coming later">
@@ -141,7 +165,7 @@
     <p class="card-note">AI coaching report coming later</p>
     <div class="foot">
       <a class="btn p" href="/apps/esports-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/esports-roi/#notify" aria-label="Notify me when Esports ROI is available">Notify Me</a>
       <a class="applink" href="https://titlesmachine-commits.github.io/esports-roi-site/">Esports ROI website <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article></div></section>
@@ -152,11 +176,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

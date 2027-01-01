@@ -49,6 +49,7 @@
               <p class="deck">Car Flip ROI is planned for people who buy a vehicle, put money into it, and sell it. The planned app would follow purchase, parts, labor, holding costs, and sale price so the real flip result is visible.</p>
               <div class="land-status"><span class="status status-planned">Planned</span></div>
               
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               
             </div>
           </div>
@@ -118,6 +119,29 @@
           <h2>Availability</h2>
           <p>Planned.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Car Flip ROI is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="car-flip-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Car Flip ROI available now?</summary><p>Car Flip ROI is planned. Features on this page are coming later.</p></details><details><summary>Are the listed features available?</summary><p>Those features are planned.</p></details><details><summary>Is AI coaching available?</summary><p>AI coaching is planned for this app.</p></details>
@@ -130,7 +154,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/reseller-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/reseller-roi/#notify" aria-label="Notify me when Reseller ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="racing-roi" data-status="In Development" data-ios="In Development" data-android="In Development" data-ai="coming" data-categories="Automotive &amp; Motorsports|Sports &amp; Competition" data-search="racing roi racing roi: finance &amp; scoring see what a racing season costs and what comes back. racing roi is for dirt, stock car, drag, kart, motocross, and road racers. track costs, purse, contingency, and sponsor income alongside cars, tires, parts, and driver stats. season costs and income driver profiles cars, tires, and parts analytics ai crew chief export profit and loss report racing roi: finance &amp; scoring motorsports dirt late model purse sponsor automotive &amp; motorsports sports &amp; competition in development in development in development ai coaching report coming later">
@@ -141,7 +165,7 @@
     <p class="card-note">AI coaching report coming later</p>
     <div class="foot">
       <a class="btn p" href="/apps/racing-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/racing-roi/#notify" aria-label="Notify me when Racing ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="auto-detailing-roi" data-status="Planned" data-ios="Planned" data-android="Planned" data-ai="planned" data-categories="Small Business|Automotive &amp; Motorsports" data-search="auto detailing roi auto detailing roi a planned tracker for detailing jobs, supplies, and job profit. auto detailing roi is planned for detailers who need job price, supplies, travel, and time on each vehicle. jobs and pricing supplies travel job roi auto detailing job costing supplies auto detailing roi small business automotive &amp; motorsports planned planned planned ai coaching planned">
@@ -152,7 +176,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/auto-detailing-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/auto-detailing-roi/#notify" aria-label="Notify me when Auto Detailing ROI is available">Notify Me</a>
       
     </div>
   </article></div></section>
@@ -163,11 +187,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

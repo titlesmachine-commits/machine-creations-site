@@ -56,6 +56,7 @@
                 <a class="play-badge play-badge-lg" href="https://play.google.com/store/apps/details?id=com.machinecreations.gamblingroi"><span class="play-mark" aria-hidden="true"></span><span><small>Get it on</small><strong>Google Play</strong></span></a>
                 <a class="btn s" href="https://gamblingroiapp.com/">Visit gamblingroiapp.com</a>
               </div>
+              <div class="cta"><a class="btn s" href="#notify">Notify Me When It's on iPhone</a></div>
               <p>Support: <a href="mailto:support@gamblingroiapp.com">support@gamblingroiapp.com</a></p>
             </div>
           </div>
@@ -125,6 +126,27 @@
           <h2>Availability</h2>
           <p>iOS: Coming Soon. Android: Available Now.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When It's on iPhone</h2>
+          <p>Leave your email and we'll tell you when Gambling ROI is available on iPhone. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="gambling-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <input type="hidden" name="platform" value="ios">
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Does Gambling ROI take bets?</summary><p>No. It is a private tracker for sessions, expenses, and tax notes. It does not take bets.</p></details><details><summary>Is Gambling ROI available now?</summary><p>Yes. Gambling ROI is on Google Play for Android. iOS is coming later.</p></details><details><summary>Will AI coaching recommend wagers?</summary><p>No. When the coaching report arrives, it stays focused on financial awareness, spending limits, and responsible tracking.</p></details>
@@ -137,7 +159,7 @@
     <p class="card-note">AI coaching report coming later</p>
     <div class="foot">
       <a class="btn p" href="/apps/poker-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/poker-roi/#notify" aria-label="Notify me when Poker ROI is available">Notify Me</a>
       <a class="applink" href="https://poker-roi.com/">poker-roi.com <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article></div></section>
@@ -148,11 +170,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

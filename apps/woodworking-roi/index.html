@@ -49,6 +49,7 @@
               <p class="deck">Woodworking ROI is planned for makers who sell furniture, gifts, or custom pieces and need lumber, finish, hardware, and shop time in the price.</p>
               <div class="land-status"><span class="status status-planned">Planned</span></div>
               
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               
             </div>
           </div>
@@ -118,6 +119,29 @@
           <h2>Availability</h2>
           <p>Planned.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Woodworking ROI is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="woodworking-roi">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Woodworking ROI available now?</summary><p>Woodworking ROI is planned. Features on this page are coming later.</p></details><details><summary>Are the listed features available?</summary><p>Those features are planned.</p></details><details><summary>Is AI coaching available?</summary><p>AI coaching is planned for this app.</p></details>
@@ -130,7 +154,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/cnc-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/cnc-roi/#notify" aria-label="Notify me when CNC ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="laser-engraving-roi" data-status="In Development" data-ios="In Development" data-android="In Development" data-ai="planned" data-categories="Manufacturing &amp; Creative Businesses|Small Business" data-search="laser engraving roi laser engraving roi price laser jobs, track material stock, and see machine payback. laser engraving roi helps shops and side businesses price jobs, watch material stock, and see how much of each machine has been paid back. jobs and quotes material stock machine payback analytics, budgets, and csv export laser engraving quotes material stock machine payback manufacturing &amp; creative businesses small business in development in development in development ai coaching planned">
@@ -141,7 +165,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/laser-engraving-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/laser-engraving-roi/#notify" aria-label="Notify me when Laser Engraving ROI is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="3d-print-roi" data-status="In Development" data-ios="In Development" data-android="In Development" data-ai="planned" data-categories="Manufacturing &amp; Creative Businesses|Small Business" data-search="3d print roi 3d print roi see what each print really costs, what the shop makes, and when a printer has paid for itself. 3d print roi is for people who sell prints. price jobs from filament or resin, machine time, and failures, then follow sales, stock, and printer payback so the shop can see real profit. quote calculator print jobs, including failures sales filament and resin stock printer payback products, customers, analytics, and csv export 3d printing filament resin printer payback quote calculator manufacturing &amp; creative businesses small business in development in development in development ai coaching planned">
@@ -152,7 +176,7 @@
     <p class="card-note">AI coaching planned</p>
     <div class="foot">
       <a class="btn p" href="/apps/3d-print-roi/">Learn More</a>
-      
+      <a class="btn s" href="/apps/3d-print-roi/#notify" aria-label="Notify me when 3D Print ROI is available">Notify Me</a>
       
     </div>
   </article></div></section>
@@ -163,11 +187,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  <script src="/js/copy.js" defer></script>
+  <script src="/js/copy.js" defer></script><script src="/js/notify.js" defer></script>
 </body>
 </html>

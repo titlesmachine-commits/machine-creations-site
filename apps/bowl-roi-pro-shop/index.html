@@ -52,6 +52,7 @@
                 
                 <a class="btn s" href="https://bowlroi.com/proshop/">Visit bowlroi.com/proshop/</a>
               </div>
+              <div class="cta"><a class="btn p" href="#notify">Notify Me When Available</a></div>
               <p>Support: <a href="mailto:support@bowlroi.com">support@bowlroi.com</a></p>
             </div>
           </div>
@@ -89,6 +90,29 @@
           <h2>Availability</h2>
           <p>In Development.</p>
         </section>
+        <section class="land-block" id="notify">
+          <h2>Notify Me When Available</h2>
+          <p>Leave your email and we'll tell you when Bowl ROI: Pro Shop is available. No account needed.</p>
+          
+          <form class="notify-form" data-notify="signup" data-endpoint="https://qovdejxyfwscravcwmge.supabase.co/functions/v1/notify" data-sitekey="0x4AAAAAAHKu-w8n0gLa9_9N">
+    <input type="hidden" name="apps" value="bowl-roi-pro-shop">
+    <div class="nf-row">
+      <label class="nf-field">Email address<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label class="nf-field">First name (optional)<input type="text" name="firstName" autocomplete="given-name" maxlength="40"></label>
+    </div>
+    <fieldset class="nf-set"><legend>Which phone do you use?</legend><div class="nf-seg">
+      <label><input type="radio" name="platform" value="ios" required><span>iPhone</span></label><label><input type="radio" name="platform" value="android" required><span>Android</span></label><label><input type="radio" name="platform" value="both" required><span>Both</span></label>
+    </div></fieldset>
+    <label class="nf-check"><input type="checkbox" name="beta"><span>I'd like to help test before release</span></label>
+    <label class="nf-check"><input type="checkbox" name="updates"><span>Also send me general Machine Creations news</span></label>
+    <div class="nf-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nf-captcha"></div>
+    <button class="btn p" type="submit">Notify Me When Available</button>
+    <p class="nf-msg" role="status" aria-live="polite"></p>
+    <p class="nf-fine">We'll email you a link to confirm. Unsubscribe anytime. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </form>
+          <p><a href="/notify/">Sign up for more than one app</a></p>
+        </section>
         <section class="land-block">
           <h2>FAQ</h2>
           <details><summary>Is Bowl ROI: Pro Shop available to download?</summary><p>It is in development. Store download buttons will appear when a public listing is verified.</p></details><details><summary>What does Pro Shop track?</summary><p>Retail sales, inventory, service work, and shop profit for bowling pro shops.</p></details><details><summary>Where is the Pro Shop website?</summary><p>The live page is bowlroi.com/proshop/.</p></details>
@@ -112,7 +136,7 @@
     <p class="card-note card-note-empty" aria-hidden="true">&nbsp;</p>
     <div class="foot">
       <a class="btn p" href="/apps/bowl-roi-mechanic-edition/">Learn More</a>
-      
+      <a class="btn s" href="/apps/bowl-roi-mechanic-edition/#notify" aria-label="Notify me when Bowl ROI: Mechanic Edition is available">Notify Me</a>
       
     </div>
   </article><article class="card app-card" data-slug="bowling-tournament-coordinator" data-status="In Development" data-ios="In Development" data-android="In Development" data-ai="planned" data-categories="Sports &amp; Competition" data-search="bowling tournament coordinator bowl roi: tournament director run a bowling tournament from a phone or tablet while bowlers look up live results. bowling tournament coordinator is for the person running the event. directors set divisions, lanes, side action, and payouts, enter scores, and publish live results that bowlers can open in a browser. guided tournament setup players and teams lanes and side action scores and standings finals payouts, reports, and public live results bowl roi: tournament director bowling tournament director standings payouts sports &amp; competition in development in development in development ai coaching planned">
@@ -123,7 +147,7 @@
     <p class="card-note card-note-empty" aria-hidden="true">&nbsp;</p>
     <div class="foot">
       <a class="btn p" href="/apps/bowling-tournament-coordinator/">Learn More</a>
-      
+      <a class="btn s" href="/apps/bowling-tournament-coordinator/#notify" aria-label="Notify me when Bowling Tournament Coordinator is available">Notify Me</a>
       
     </div>
   </article></div></section>
@@ -134,11 +158,11 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><span class="logo" aria-hidden="true">MC</span>Machine Creations</a>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/apps/">Our Apps</a><a href="/coming-soon/">Coming Soon</a><a href="/roadmap/">Roadmap</a><a href="/ai-coaching/">AI Coaching</a><a href="/news/">News</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/notify/">Notify Me</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
       <div>&copy; 2026 Machine Creations. Machine Creations is a DBA of Titles Machine LLC.</div>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>
-  
+  <script src="/js/notify.js" defer></script>
 </body>
 </html>
